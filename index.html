@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>শুভ জন্মদিন! ✨ আল্ট্রা-সিনেমাটিক সেলিব্রেশন</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Galada, Hind Siliguri, Tiro Bangla -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Luxury Themes: Default Royal Sapphire & Gold */
+        :root {
+            --bg-base: #020817;
+            --bg-deep: #06122c;
+            --aurora-1: #0ea5e9;
+            --aurora-2: #d97706;
+            --aurora-3: #1d4ed8;
+            --accent: #fde047;
+            --accent-2: #38bdf8;
+            --card-border: rgba(253, 224, 71, 0.38);
+            --card-glow: 0 25px 65px rgba(0, 0, 0, 0.65), 0 0 45px rgba(14, 165, 233, 0.25);
+        }
+
+        [data-theme="gold"] {
+            --bg-base: #0b0702;
+            --bg-deep: #1a1004;
+            --aurora-1: #b45309;
+            --aurora-2: #f59e0b;
+            --aurora-3: #78350f;
+            --accent: #fde047;
+            --accent-2: #fb923c;
+            --card-border: rgba(251, 191, 36, 0.45);
+            --card-glow: 0 25px 65px rgba(0, 0, 0, 0.7), 0 0 50px rgba(245, 158, 11, 0.28);
+        }
+
+        [data-theme="violet"] {
+            --bg-base: #090314;
+            --bg-deep: #180828;
+            --aurora-1: #9333ea;
+            --aurora-2: #ec4899;
+            --aurora-3: #4c1d95;
+            --accent: #f9a8d4;
+            --accent-2: #fde047;
+            --card-border: rgba(244, 114, 182, 0.42);
+            --card-glow: 0 25px 65px rgba(0, 0, 0, 0.65), 0 0 45px rgba(236, 72, 153, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: radial-gradient(circle at 50% 0%, var(--bg-deep) 0%, var(--bg-base) 70%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+            transition: background 1s ease;
+        }
+
+        .font-serif-bn { font-family: 'Tiro Bangla', 'Hind Siliguri', serif; }
+        .font-galada { font-family: 'Galada', 'Tiro Bangla', cursive; }
+
+        /* Fullscreen Canvas Layers */
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 35;
+            pointer-events: none;
+        }
+
+        /* Subtle Screen Flash Glow on Firework Burst */
+        #flashOverlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 35%, rgba(253, 224, 71, 0.14), transparent 70%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2;
+            transition: opacity 0.18s ease-out;
+        }
+
+        /* Flowing Aurora Borealis Ribbons */
+        .aurora-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-ribbon {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(105px);
+            opacity: 0.42;
+            mix-blend-mode: screen;
+            transition: background 1.2s ease;
+            animation: auroraFlow 22s ease-in-out infinite alternate;
+        }
+
+        .ribbon-1 {
+            width: 72vw;
+            height: 44vw;
+            background: radial-gradient(ellipse, var(--aurora-1), transparent 70%);
+            top: -12%;
+            left: -15%;
+            animation-duration: 24s;
+        }
+
+        .ribbon-2 {
+            width: 65vw;
+            height: 42vw;
+            background: radial-gradient(ellipse, var(--aurora-2), transparent 70%);
+            bottom: -15%;
+            right: -12%;
+            animation-duration: 28s;
+            animation-direction: alternate-reverse;
+        }
+
+        .ribbon-3 {
+            width: 56vw;
+            height: 36vw;
+            background: radial-gradient(ellipse, var(--aurora-3), transparent 70%);
+            top: 25%;
+            left: 20%;
+            animation-duration: 19s;
+        }
+
+        @keyframes auroraFlow {
+            0% { transform: translate(0, 0) rotate(-6deg) scale(1); }
+            50% { transform: translate(6vw, 4vh) rotate(5deg) scale(1.14); }
+            100% { transform: translate(-5vw, -4vh) rotate(-3deg) scale(0.96); }
+        }
+
+        /* Grand Opening Curtain / Stardust Intro */
+        #introCurtain {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+        }
+
+        .curtain-panel {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 51%;
+            background: radial-gradient(circle at center, #0d1b3e 0%, #020817 100%);
+            transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: 1;
+        }
+
+        .curtain-left { left: 0; border-right: 1px solid rgba(253, 224, 71, 0.28); }
+        .curtain-right { right: 0; border-left: 1px solid rgba(253, 224, 71, 0.28); }
+
+        #introCurtain.open .curtain-left { transform: translateX(-100%); }
+        #introCurtain.open .curtain-right { transform: translateX(100%); }
+        #introCurtain.open { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        /* Drifting Crescent Moon Glow */
+        .crescent-moon {
+            position: absolute;
+            top: 10%;
+            right: 14%;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            box-shadow: -14px 8px 0 0 #fef08a, 0 0 45px rgba(254, 240, 138, 0.45);
+            transform: rotate(-18deg);
+            animation: moonDrift 6s ease-in-out infinite alternate;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes moonDrift {
+            from { transform: rotate(-18deg) translateY(0); }
+            to { transform: rotate(-14deg) translateY(-10px); }
+        }
+
+        .portal-orb {
+            position: relative;
+            width: 174px;
+            height: 174px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fffbeb 0%, #fde047 26%, #f59e0b 60%, #0369a1 95%);
+            box-shadow: 0 0 65px rgba(253, 224, 71, 0.72), 0 0 130px rgba(56, 189, 248, 0.42), inset 0 0 30px rgba(255, 255, 255, 0.85);
+            cursor: pointer;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: orbFloat 3.2s ease-in-out infinite, orbPulse 2.4s ease-in-out infinite alternate;
+            transition: transform 0.35s ease;
+        }
+
+        .portal-orb:hover { transform: scale(1.08); }
+
+        .portal-ring {
+            position: absolute;
+            inset: -18px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(253, 224, 71, 0.7);
+            animation: spinSlow 15s linear infinite;
+        }
+
+        .portal-ring-2 {
+            inset: -34px;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            animation: spinSlow 21s linear infinite reverse;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+
+        @keyframes orbPulse {
+            from { box-shadow: 0 0 50px rgba(253, 224, 71, 0.65), 0 0 100px rgba(56, 189, 248, 0.35); }
+            to { box-shadow: 0 0 90px rgba(253, 224, 71, 0.95), 0 0 165px rgba(56, 189, 248, 0.6); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Shockwave burst on opening */
+        #shockwave {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(253,224,71,0.65) 40%, transparent 72%);
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+            z-index: 110;
+            opacity: 0;
+        }
+
+        #shockwave.boom {
+            animation: shockwaveExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes shockwaveExpand {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(135); opacity: 0; }
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* 3D Parallax-Tilt Hero Card */
+        .tilt-stage {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 740px;
+        }
+
+        .glass-card-3d {
+            position: relative;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-glow);
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, border-color 0.8s ease, box-shadow 0.8s ease;
+            overflow: hidden;
+        }
+
+        .card-sheen {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .filigree-corner {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border: 2px solid rgba(253, 224, 71, 0.6);
+            pointer-events: none;
+        }
+        .filigree-tl { top: 14px; left: 14px; border-right: 0; border-bottom: 0; border-top-left-radius: 12px; }
+        .filigree-tr { top: 14px; right: 14px; border-left: 0; border-bottom: 0; border-top-right-radius: 12px; }
+        .filigree-bl { bottom: 14px; left: 14px; border-right: 0; border-top: 0; border-bottom-left-radius: 12px; }
+        .filigree-br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; border-bottom-right-radius: 12px; }
+
+        /* Liquid-Gold Shimmer Bengali Typography */
+        .liquid-gold-text {
+            background: linear-gradient(
+                110deg,
+                #fde047 10%,
+                #ffffff 28%,
+                #f59e0b 46%,
+                #bae6fd 66%,
+                #fef08a 84%,
+                #f59e0b 98%
+            );
+            background-size: 240% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: liquidGold 4.2s linear infinite;
+            filter: drop-shadow(0 0 22px rgba(253, 224, 71, 0.38));
+        }
+
+        @keyframes liquidGold {
+            0% { background-position: 0% center; }
+            100% { background-position: 240% center; }
+        }
+
+        .typewriter-cursor::after {
+            content: '|';
+            color: #fde047;
+            animation: blinkCursor 0.8s step-end infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blinkCursor {
+            50% { opacity: 0; }
+        }
+
+        /* Multi-Tier Cake & Candles */
+        .candle-flame {
+            width: 14px;
+            height: 32px;
+            background: radial-gradient(ellipse at bottom, #ffffff 0%, #fef08a 30%, #f59e0b 65%, rgba(239, 68, 68, 0) 100%);
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            box-shadow: 0 0 18px #fbbf24, 0 0 36px #f97316, 0 0 58px rgba(254, 240, 138, 0.65);
+            transform-origin: bottom center;
+            animation: flameWobble 0.14s ease-in-out infinite alternate;
+            transition: all 0.45s ease;
+        }
+
+        @keyframes flameWobble {
+            from { transform: scale(1) rotate(-3.5deg); }
+            to { transform: scale(1.1, 0.92) rotate(3.5deg); }
+        }
+
+        .candle-item.blown .candle-flame {
+            opacity: 0;
+            transform: scale(0.1) translateY(14px);
+            box-shadow: none;
+        }
+
+        .smoke-puff {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(241, 245, 249, 0.85);
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .candle-item.blown .smoke-puff {
+            animation: curlSmoke 2s ease-out forwards;
+        }
+
+        @keyframes curlSmoke {
+            0% { opacity: 0.9; transform: translate(-50%, 0) scale(0.8); }
+            45% { opacity: 0.55; transform: translate(-15%, -34px) scale(2.4); }
+            100% { opacity: 0; transform: translate(-80%, -76px) scale(4.5); }
+        }
+
+        /* Poppable 3D Glossy Balloons & Floating Mini-Wish */
+        #balloonsLayer {
+            position: fixed;
+            inset: 0;
+            z-index: 15;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .balloon-3d {
+            position: absolute;
+            bottom: -150px;
+            width: 56px;
+            height: 70px;
+            border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: inset -10px -14px 20px rgba(0, 0, 0, 0.35),
+                        inset 8px 10px 16px rgba(255, 255, 255, 0.48),
+                        0 12px 26px rgba(0, 0, 0, 0.32);
+            animation: floatBalloon var(--dur) linear forwards, swayBalloon 3.6s ease-in-out infinite alternate;
+        }
+
+        .balloon-3d::before {
+            content: '';
+            position: absolute;
+            top: 11px;
+            left: 11px;
+            width: 14px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0) 100%);
+            transform: rotate(22deg);
+        }
+
+        .balloon-3d::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            width: 1.5px;
+            height: 50px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.68), rgba(255,255,255,0.05));
+            transform: translateX(-50%);
+        }
+
+        @keyframes floatBalloon {
+            0% { transform: translateY(0); opacity: 0; }
+            7% { opacity: 0.96; }
+            93% { opacity: 0.96; }
+            100% { transform: translateY(-132vh); opacity: 0; }
+        }
+
+        @keyframes swayBalloon {
+            from { margin-left: -20px; rotate: -6deg; }
+            to { margin-left: 20px; rotate: 6deg; }
+        }
+
+        .floating-mini-wish {
+            position: fixed;
+            z-index: 45;
+            font-weight: 700;
+            color: #fef08a;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 0 18px rgba(253, 224, 71, 0.65);
+            pointer-events: none;
+            animation: wishFloatUp 1.5s ease-out forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes wishFloatUp {
+            0% { opacity: 0; transform: translate(-50%, 0) scale(0.7); }
+            20% { opacity: 1; transform: translate(-50%, -18px) scale(1.1); }
+            100% { opacity: 0; transform: translate(-50%, -72px) scale(0.95); }
+        }
+
+        /* 3D Gift Box */
+        .mini-gift {
+            position: relative;
+            width: 100px;
+            height: 88px;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+            filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55));
+        }
+
+        .mini-gift:hover {
+            animation: giftShake 0.45s ease-in-out infinite;
+        }
+
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0deg) scale(1.04); }
+            25% { transform: rotate(-6deg) scale(1.06); }
+            75% { transform: rotate(6deg) scale(1.06); }
+        }
+
+        .mini-gift-lid {
+            position: absolute;
+            top: 0;
+            left: -5px;
+            width: 110px;
+            height: 26px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #f59e0b, #b45309);
+            z-index: 2;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .mini-gift.opened .mini-gift-lid {
+            transform: translateY(-50px) rotate(-32deg);
+        }
+
+        .mini-gift-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 66px;
+            border-radius: 0 0 10px 10px;
+            background: linear-gradient(145deg, #d97706, #78350f);
+            overflow: hidden;
+        }
+
+        .gift-rib-v {
+            position: absolute;
+            top: 0; bottom: 0; left: 50%; width: 16px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #bae6fd, #ffffff, #38bdf8);
+        }
+
+        .gift-rib-h {
+            position: absolute;
+            left: 0; right: 0; top: 44%; height: 12px;
+            background: linear-gradient(180deg, #e0f2fe, #38bdf8, #0284c7);
+        }
+
+        .wish-banner-anim {
+            animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.82) translateY(14px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Aurora Borealis Background -->
+    <div class="aurora-wrapper">
+        <div class="aurora-ribbon ribbon-1"></div>
+        <div class="aurora-ribbon ribbon-2"></div>
+        <div class="aurora-ribbon ribbon-3"></div>
+    </div>
+
+    <!-- Subtle Firework Screen Flash -->
+    <div id="flashOverlay"></div>
+
+    <!-- Canvas 1: Starfield, Shooting Stars, Bokeh & Sky Lanterns (ফানুস) -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Poppable 3D Glossy Balloons -->
+    <div id="balloonsLayer"></div>
+
+    <!-- Canvas 2: Multi-stage Fireworks, Confetti, Fairy-Dust Cursor Trail -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Radiant Shockwave Effect -->
+    <div id="shockwave"></div>
+
+    <!-- GRAND OPENING CURTAIN / STARDUST INTRO -->
+    <div id="introCurtain">
+        <div class="curtain-panel curtain-left"></div>
+        <div class="curtain-panel curtain-right"></div>
+        <div class="crescent-moon"></div>
+
+        <div class="relative z-10 flex flex-col items-center gap-7 text-center px-6">
+            <span class="glass-pill rounded-full px-5 py-1.5 text-xs sm:text-sm text-amber-200 tracking-wide shadow-lg">
+                <i class="fa-solid fa-sparkles mr-1.5"></i> একটি বিশেষ জাদুকরী সারপ্রাইজ অপেক্ষা করছে...
+            </span>
+
+            <button onclick="openCinematicPortal()" class="portal-orb" aria-label="জাদুকরী সারপ্রাইজ খুলুন">
+                <div class="portal-ring"></div>
+                <div class="portal-ring portal-ring-2"></div>
+                <div class="text-slate-950 font-bold flex flex-col items-center leading-tight">
+                    <i class="fa-solid fa-wand-magic-sparkles text-3xl mb-1.5 drop-shadow"></i>
+                    <span class="text-sm sm:text-base px-3">খুলুন</span>
+                </div>
+            </button>
+
+            <div class="space-y-3">
+                <h1 class="font-galada text-3xl sm:text-5xl text-amber-200 drop-shadow-lg">
+                    শুভ জন্মদিনের জাদুকরী উৎসব ✨
+                </h1>
+                <button onclick="openCinematicPortal()" class="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 font-bold px-7 py-2.5 rounded-full shadow-2xl hover:brightness-110 active:scale-95 transition">
+                    জাদুকরী সারপ্রাইজ খুলুন ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING GLASS TOOLBAR -->
+    <header class="relative z-40 w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Theme Switcher Pills -->
+        <div class="glass-pill rounded-full p-1 flex items-center gap-1 shadow-xl">
+            <button onclick="setTheme('royal', this)" class="theme-btn px-3 py-1.5 rounded-full text-xs font-medium transition bg-white/20 text-white">
+                রয়্যাল স্যাফায়ার
+            </button>
+            <button onclick="setTheme('gold', this)" class="theme-btn px-3 py-1.5 rounded-full text-xs font-medium transition text-white/75 hover:text-white">
+                মিডনাইট গোল্ড
+            </button>
+            <button onclick="setTheme('violet', this)" class="theme-btn px-3 py-1.5 rounded-full text-xs font-medium transition text-white/75 hover:text-white">
+                রোজ-ভায়োলেট
+            </button>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+            <button onclick="triggerFireworksVolley(5)" class="glass-pill hover:bg-white/20 active:scale-95 transition rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-fireworks text-amber-300"></i>
+                <span>আতশবাজি 🎆</span>
+            </button>
+
+            <button onclick="openSurpriseGift()" class="glass-pill hover:bg-white/20 active:scale-95 transition rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-gift text-sky-300"></i>
+                <span class="hidden sm:inline">গিফট খুলুন</span>
+            </button>
+
+            <button id="musicBtn" onclick="toggleMusic()" class="glass-pill hover:bg-white/20 active:scale-95 transition rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-2 shadow-lg">
+                <i id="musicIcon" class="fa-solid fa-volume-xmark text-amber-300"></i>
+                <span id="musicText">মিউজিক</span>
+            </button>
+
+            <button onclick="openNameModal()" class="glass-pill border border-amber-300/45 bg-amber-400/15 hover:bg-amber-400/25 active:scale-95 transition rounded-full px-3.5 py-2 text-xs sm:text-sm font-semibold text-amber-200 flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-user-pen"></i>
+                <span>নাম বসান</span>
+            </button>
+
+            <button onclick="openCustomizeModal()" class="bg-gradient-to-r from-amber-300 via-yellow-400 to-sky-400 text-slate-950 hover:brightness-110 active:scale-95 transition rounded-full px-4 py-2 text-xs sm:text-sm font-bold shadow-xl flex items-center gap-1.5">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>লেখা বদলান</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CELEBRATION STAGE -->
+    <main class="relative z-20 w-full max-w-5xl mx-auto px-4 py-6 flex flex-col items-center gap-10">
+
+        <!-- 3D PARALLAX-TILT GLASSMORPHISM HERO CARD -->
+        <div class="tilt-stage">
+            <div id="tiltCard" class="glass-card-3d rounded-[2.2rem] p-7 sm:p-11 text-center">
+                <div id="cardSheen" class="card-sheen"></div>
+                <div class="filigree-corner filigree-tl"></div>
+                <div class="filigree-corner filigree-tr"></div>
+                <div class="filigree-corner filigree-bl"></div>
+                <div class="filigree-corner filigree-br"></div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                    <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/10 border border-amber-300/35 text-amber-200 text-xs sm:text-sm mb-4">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>আজকের সবচেয়ে উজ্জ্বল ও সুন্দর দিন</span>
+                    </span>
+
+                    <h1 id="displayHeroHeading" class="font-galada text-5xl sm:text-6xl md:text-7xl liquid-gold-text leading-tight pb-2">
+                        শুভ জন্মদিন!
+                    </h1>
+
+                    <p id="displayRecipient" class="font-serif-bn text-2xl sm:text-3xl font-bold text-white mt-1 drop-shadow-md">
+                        প্রিয় বন্ধু ✨
+                    </p>
+
+                    <div class="w-28 h-[1.5px] my-5 bg-gradient-to-r from-transparent via-amber-300 to-transparent"></div>
+
+                    <p id="displayMessage" class="font-serif-bn text-base sm:text-lg leading-relaxed text-white/95 max-w-xl min-h-[84px] whitespace-pre-line typewriter-cursor"></p>
+
+                    <div class="w-full mt-7 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-sm text-white/85">
+                        <span id="displaySender" class="font-medium">শুভেচ্ছান্তে, তোমার শুভাকাঙ্ক্ষী 💖</span>
+                        <button onclick="copyWishText()" class="glass-pill hover:bg-white/20 rounded-full px-3.5 py-1.5 text-xs flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>বার্তা কপি করুন</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE MULTI-TIER BIRTHDAY CAKE -->
+        <section class="glass-card-3d rounded-[2.2rem] w-full max-w-xl p-6 sm:p-9 flex flex-col items-center gap-5 text-center border border-white/20">
+            <div>
+                <h2 class="font-serif-bn text-2xl font-bold text-amber-200 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <span>উইশ করার জাদুকরী মুহূর্ত</span>
+                </h2>
+                <p id="candleSubtitle" class="text-sm text-white/80 mt-1">
+                    চোখ বন্ধ করে একটি সুন্দর ইচ্ছা করো, তারপর মোমবাতিগুলো নিভিয়ে দাও!
+                </p>
+            </div>
+
+            <!-- Multi-Tier Illustrated Cake -->
+            <div class="relative mt-9 mb-1 flex flex-col items-center select-none cursor-pointer" onclick="blowAllCandles()">
+                <div class="flex items-end justify-center gap-7 sm:gap-10 -mb-1 z-20">
+                    <div class="candle-item relative flex flex-col items-center" onclick="event.stopPropagation(); blowCandle(this)">
+                        <div class="smoke-puff"></div>
+                        <div class="candle-flame mb-0.5"></div>
+                        <div class="w-3.5 h-12 rounded-t-sm bg-gradient-to-b from-sky-100 via-sky-400 to-blue-700 shadow-lg"></div>
+                    </div>
+                    <div class="candle-item relative flex flex-col items-center" onclick="event.stopPropagation(); blowCandle(this)">
+                        <div class="smoke-puff"></div>
+                        <div class="candle-flame mb-0.5"></div>
+                        <div class="w-4 h-16 rounded-t-sm bg-gradient-to-b from-yellow-100 via-amber-300 to-amber-600 shadow-lg"></div>
+                    </div>
+                    <div class="candle-item relative flex flex-col items-center" onclick="event.stopPropagation(); blowCandle(this)">
+                        <div class="smoke-puff"></div>
+                        <div class="candle-flame mb-0.5"></div>
+                        <div class="w-3.5 h-12 rounded-t-sm bg-gradient-to-b from-pink-100 via-pink-400 to-rose-700 shadow-lg"></div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-5 -mb-2 z-10 text-base">
+                    <span>🍓</span><span>🍒</span><span>🍓</span><span>🍒</span>
+                </div>
+
+                <!-- Top Tier -->
+                <div class="w-44 sm:w-52 h-14 bg-gradient-to-r from-amber-100 via-white to-amber-100 rounded-t-2xl relative z-10 shadow-md overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 flex justify-around">
+                        <div class="w-7 h-5 bg-amber-300/90 rounded-b-full"></div>
+                        <div class="w-8 h-7 bg-amber-300/90 rounded-b-full"></div>
+                        <div class="w-6 h-4 bg-amber-300/90 rounded-b-full"></div>
+                        <div class="w-9 h-6 bg-amber-300/90 rounded-b-full"></div>
+                        <div class="w-7 h-5 bg-amber-300/90 rounded-b-full"></div>
+                    </div>
+                    <div class="absolute bottom-2 inset-x-0 flex justify-center gap-3 text-[10px]">
+                        <span class="text-amber-500">●</span>
+                        <span class="text-sky-500">●</span>
+                        <span class="text-amber-600">●</span>
+                        <span class="text-blue-600">●</span>
+                        <span class="text-amber-500">●</span>
+                    </div>
+                </div>
+
+                <!-- Bottom Tier -->
+                <div class="w-56 sm:w-64 h-20 bg-gradient-to-r from-blue-900 via-sky-700 to-blue-900 rounded-t-md rounded-b-lg relative shadow-2xl flex items-center justify-center overflow-hidden">
+                    <div class="w-full h-3 bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-200 absolute top-1/2 -translate-y-1/2"></div>
+                    <div class="flex gap-5 text-xs text-amber-200 z-10 mt-8">
+                        <span>✦</span><span>●</span><span>✦</span><span>●</span><span>✦</span>
+                    </div>
+                </div>
+
+                <!-- Golden Cake Stand -->
+                <div class="w-64 sm:w-72 h-4 bg-gradient-to-r from-amber-300/75 via-white to-amber-300/75 rounded-full shadow-2xl -mt-1"></div>
+            </div>
+
+            <div id="wishBanner" class="hidden wish-banner-anim rounded-2xl bg-gradient-to-r from-amber-400/20 via-sky-400/20 to-amber-400/20 border border-amber-300/45 px-5 py-3 text-amber-200 font-semibold text-sm sm:text-base">
+                🎉 তোমার মনের প্রতিটি সুন্দর ইচ্ছা যেন পূর্ণ হয়! শুভ জন্মদিন, অসংখ্য ভালোবাসা রইলো! 💖
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="blowAllCandles()" class="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 hover:brightness-110 active:scale-95 transition rounded-full px-5 py-2.5 text-sm sm:text-base font-bold shadow-xl flex items-center gap-2">
+                    <span>মোমবাতি নিভিয়ে দিন 🕯️</span>
+                </button>
+                <button onclick="relightCandles()" class="glass-pill hover:bg-white/20 active:scale-95 transition rounded-full px-4 py-2.5 text-sm font-medium flex items-center gap-1.5">
+                    <i class="fa-solid fa-fire text-amber-300"></i>
+                    <span>আবার জ্বালান</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE 3D SURPRISE GIFT BOX -->
+        <section class="flex flex-col items-center gap-3 pb-12 text-center">
+            <div id="miniGiftBox" onclick="openSurpriseGift()" class="mini-gift" role="button" aria-label="সারপ্রাইজ গিফট বক্স">
+                <div class="mini-gift-lid">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center">
+                        <div class="w-6 h-6 rounded-full border-[4px] border-sky-200 -rotate-45 -mr-1.5"></div>
+                        <div class="w-4 h-4 rounded-full bg-sky-200 z-10"></div>
+                        <div class="w-6 h-6 rounded-full border-[4px] border-sky-200 rotate-45 -ml-1.5"></div>
+                    </div>
+                    <div class="gift-rib-v"></div>
+                </div>
+                <div class="mini-gift-body">
+                    <div class="gift-rib-v"></div>
+                    <div class="gift-rib-h"></div>
+                </div>
+            </div>
+            <p class="text-sm text-amber-200/90 font-medium">
+                বিশেষ জন্মদিনের চিঠি দেখতে গিফট বক্সে ক্লিক করুন! 🎁
+            </p>
+            <p class="text-xs text-white/55">
+                টিপস: আকাশে যেকোনো জায়গায় ট্যাপ করে আতশবাজি ফোটান এবং বেলুনগুলো ক্লিক করে ফাটান!
+            </p>
+        </section>
+    </main>
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer class="relative z-20 w-full flex justify-center px-4 pb-8 pt-2">
+        <div class="glass-pill rounded-full px-5 py-2 border border-amber-300/25 text-xs sm:text-sm text-amber-200/80 tracking-wide shadow-lg flex items-center gap-2">
+            <span>&copy; 2026</span>
+            <span class="text-amber-300/50">•</span>
+            <span class="font-semibold text-amber-200">Made by Santu</span>
+        </div>
+    </footer>
+
+    <!-- SURPRISE GIFT LETTER MODAL -->
+    <div id="quoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card-3d rounded-3xl w-full max-w-md p-7 text-center relative border border-amber-300/45">
+            <button onclick="closeQuoteModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-white/10 text-white/75 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-4xl mb-3">🎁✨</div>
+            <h3 class="font-galada text-3xl text-amber-300 mb-3">তোমার জন্য বিশেষ বার্তা</h3>
+            <p id="surpriseQuoteText" class="font-serif-bn text-lg leading-relaxed text-white/95 mb-6"></p>
+            <button onclick="closeQuoteModal()" class="bg-gradient-to-r from-amber-300 to-sky-400 rounded-full px-6 py-2 text-sm font-bold text-slate-950 shadow-lg hover:brightness-110 transition">
+                অসংখ্য ধন্যবাদ 💖
+            </button>
+        </div>
+    </div>
+
+    <!-- BASIC GREETING CUSTOMIZATION MODAL -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card-3d rounded-3xl w-full max-w-md p-6 relative border border-white/25 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCustomizeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-white/10 text-white/75 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <h3 class="font-serif-bn text-xl font-bold text-amber-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>সব লেখা কাস্টমাইজ করুন</span>
+            </h3>
+
+            <!-- Helper hint for {name} and {sender} templates -->
+            <div class="mb-4 rounded-xl bg-amber-400/10 border border-amber-300/30 px-3.5 py-2.5 text-xs text-amber-100 leading-relaxed">
+                <i class="fa-solid fa-lightbulb text-amber-300 mr-1"></i>
+                যেখানেই <code class="bg-white/15 px-1.5 py-0.5 rounded text-amber-200">{name}</code> লিখবেন সেখানে স্বয়ংক্রিয়ভাবে প্রাপকের নাম এবং <code class="bg-white/15 px-1.5 py-0.5 rounded text-amber-200">{sender}</code> লিখলে আপনার নাম বসে যাবে!
+            </div>
+
+            <form onsubmit="saveCustomization(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-white/90 mb-1">কার্ডের শিরোনাম (হিরো হেডিং):</label>
+                    <input id="inputHeroHeading" type="text" placeholder="যেমন: শুভ জন্মদিন, {name}!" class="w-full rounded-xl bg-white/10 border border-white/25 px-4 py-2.5 text-white placeholder-white/40 focus:outline-none focus:border-amber-300 transition">
+                </div>
+                <div>
+                    <label class="block text-sm text-white/90 mb-1">যার জন্মদিন (নাম):</label>
+                    <input id="inputRecipient" type="text" placeholder="যেমন: তানহা / রাফি / মা" class="w-full rounded-xl bg-white/10 border border-white/25 px-4 py-2.5 text-white placeholder-white/40 focus:outline-none focus:border-amber-300 transition">
+                </div>
+                <div>
+                    <label class="block text-sm text-white/90 mb-1">শুভেচ্ছা বার্তা:</label>
+                    <textarea id="inputMessage" rows="4" placeholder="তোমার সুন্দর শুভেচ্ছা বার্তাটি লিখো... ({name} ব্যবহার করতে পারো)" class="w-full rounded-xl bg-white/10 border border-white/25 px-4 py-2.5 text-white placeholder-white/40 focus:outline-none focus:border-amber-300 transition resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm text-white/90 mb-1">শুভেচ্ছান্তে (প্রেরকের নাম / লাইন):</label>
+                    <input id="inputSender" type="text" placeholder="যেমন: তোমার শুভাকাঙ্ক্ষী" class="w-full rounded-xl bg-white/10 border border-white/25 px-4 py-2.5 text-white placeholder-white/40 focus:outline-none focus:border-amber-300 transition">
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="resetTemplatesToDefault()" class="text-xs text-white/60 hover:text-amber-200 underline transition">
+                        আগের মতো করুন
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeCustomizeModal()" class="glass-pill hover:bg-white/20 rounded-full px-4 py-2 text-sm font-medium transition">
+                            বাতিল
+                        </button>
+                        <button type="submit" class="bg-gradient-to-r from-amber-300 to-sky-400 hover:brightness-110 rounded-full px-5 py-2 text-sm font-bold text-slate-950 shadow-lg transition">
+                            সেভ করুন ✨
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- QUICK PER-PERSON NAME MODAL -->
+    <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card-3d rounded-3xl w-full max-w-md p-6 relative border border-amber-300/40">
+            <button onclick="closeNameModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-white/10 text-white/75 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <h3 class="font-serif-bn text-xl font-bold text-amber-300 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-user-pen"></i>
+                <span>যাকে উইশ করবেন তার নাম</span>
+            </h3>
+            <p class="text-xs text-white/70 mb-4">
+                নাম বসিয়ে এক ক্লিকে পুরো পেইজ ও শেয়ারযোগ্য লিঙ্ক তৈরি করুন!
+            </p>
+
+            <form onsubmit="applyQuickName(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-white/90 mb-1">প্রাপকের নাম (যার জন্মদিন):</label>
+                    <input id="quickRecipientInput" type="text" required placeholder="যেমন: রাহুল / অপূর্ব / মা / প্রিয় বন্ধু" class="w-full rounded-xl bg-white/10 border border-white/25 px-4 py-2.5 text-white placeholder-white/40 focus:outline-none focus:border-amber-300 transition">
+                </div>
+                <div>
+                    <label class="block text-sm text-white/90 mb-1">আপনার নাম (প্রেরক - ঐচ্ছিক):</label>
+                    <input id="quickSenderInput" type="text" placeholder="যেমন: সাকিব / তোমার বন্ধু" class="w-full rounded-xl bg-white/10 border border-white/25 px-4 py-2.5 text-white placeholder-white/40 focus:outline-none focus:border-amber-300 transition">
+                </div>
+
+                <!-- Saved People / Recent Names Chips -->
+                <div id="recentNamesWrap" class="hidden">
+                    <div class="text-xs text-white/65 mb-2">সাম্প্রতিক নামসমূহ (ক্লিক করে বদলান):</div>
+                    <div id="recentNamesList" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="copyShareableLink()" class="glass-pill border border-sky-300/40 hover:bg-sky-400/20 rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-sky-200 flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-link"></i>
+                        <span>লিঙ্ক কপি করুন 🔗</span>
+                    </button>
+                    <button type="submit" class="bg-gradient-to-r from-amber-300 via-yellow-400 to-sky-400 hover:brightness-110 rounded-full px-5 py-2 text-sm font-bold text-slate-950 shadow-lg transition">
+                        উইশ তৈরি করুন ✨
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] glass-pill px-5 py-2.5 rounded-full text-sm font-medium text-amber-200 shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+        কপি করা হয়েছে!
+    </div>
+
+    <script>
+        /* =========================================================
+           1. SMART {name} / {sender} TEMPLATES & TYPEWRITER EFFECT
+        ========================================================= */
+        const STORAGE_KEYS = {
+            templates: 'bday_templates_v1',
+            person: 'bday_person_v1',
+            recent: 'bday_recent_names_v1'
+        };
+
+        const DEFAULT_TEMPLATES = {
+            heroHeading: 'শুভ জন্মদিন, {name}!',
+            wishMessage: 'প্রিয় {name}, তোমার জীবনের প্রতিটি সকাল হোক সোনালি আলোয় ভরা, প্রতিটি স্বপ্ন যেন পূর্ণতা পায় আর হাসি থাকুক চিরন্তন। নতুন বছরটি বয়ে আনুক অফুরন্ত ভালোবাসা, সুস্থতা ও অনাবিল আনন্দ।',
+            senderLine: 'ভালোবাসা ও শুভেচ্ছাসহ — {sender}',
+            curtainTitle: 'শুভ জন্মদিন, {name}! ✨',
+            giftQuotes: [
+                'প্রিয় {name}, তোমার প্রতিটি দিন যেন বসন্তের মতো সুন্দর, সূর্যের মতো উজ্জ্বল আর চাঁদের মতো স্নিগ্ধ হয়। শুভ জন্মদিন! 🎂✨',
+                '{name}, পৃথিবীর সমস্ত আনন্দ, ভালোবাসা আর সাফল্য যেন তোমার পদচুম্বন করে। সারাজীবন এভাবেই হাসিখুশি থেকো! 💖',
+                'নতুন বছরের প্রতিটি মুহূর্ত যেন তোমার জন্য অগণিত সুখবর ও মধুর স্মৃতি বয়ে আনে, {name}। শুভ জন্মদিন! 🌟'
+            ]
+        };
+
+        let templates = { ...DEFAULT_TEMPLATES };
+        let currentPerson = { name: 'প্রিয় বন্ধু', sender: 'তোমার শুভাকাঙ্ক্ষী' };
+        let recentNames = [];
+        let currentWishMessage = '';
+        let typeTimer = null;
+
+        function loadState() {
+            try {
+                const savedTpl = JSON.parse(localStorage.getItem(STORAGE_KEYS.templates));
+                if (savedTpl) templates = { ...DEFAULT_TEMPLATES, ...savedTpl };
+                const savedPerson = JSON.parse(localStorage.getItem(STORAGE_KEYS.person));
+                if (savedPerson) currentPerson = { ...currentPerson, ...savedPerson };
+                const savedRecent = JSON.parse(localStorage.getItem(STORAGE_KEYS.recent));
+                if (Array.isArray(savedRecent)) recentNames = savedRecent;
+            } catch {}
+
+            // URL Parameter Auto-Load (?name=...&from=...)
+            const params = new URLSearchParams(window.location.search);
+            const urlName = params.get('name');
+            const urlFrom = params.get('from');
+            if (urlName && urlName.trim()) {
+                currentPerson.name = urlName.trim();
+                if (urlFrom && urlFrom.trim()) currentPerson.sender = urlFrom.trim();
+                addRecentName(currentPerson.name, currentPerson.sender);
+                savePersonState();
+            }
+        }
+
+        function savePersonState() {
+            try { localStorage.setItem(STORAGE_KEYS.person, JSON.stringify(currentPerson)); } catch {}
+        }
+
+        function saveTemplateState() {
+            try { localStorage.setItem(STORAGE_KEYS.templates, JSON.stringify(templates)); } catch {}
+        }
+
+        function formatTemplate(str) {
+            return (str || '')
+                .replaceAll('{name}', currentPerson.name || 'প্রিয় বন্ধু')
+                .replaceAll('{sender}', currentPerson.sender || 'তোমার শুভাকাঙ্ক্ষী');
+        }
+
+        function applyAllTexts(restartType = false) {
+            const heroHeadingEl = document.getElementById('displayHeroHeading');
+            if (heroHeadingEl) heroHeadingEl.textContent = formatTemplate(templates.heroHeading);
+
+            const recEl = document.getElementById('displayRecipient');
+            if (recEl) recEl.textContent = `${currentPerson.name} ✨`;
+
+            const sndEl = document.getElementById('displaySender');
+            if (sndEl) sndEl.textContent = `${formatTemplate(templates.senderLine)} 💖`;
+
+            const curtainH1 = document.querySelector('#introCurtain h1');
+            if (curtainH1) curtainH1.textContent = formatTemplate(templates.curtainTitle);
+
+            currentWishMessage = formatTemplate(templates.wishMessage);
+            if (restartType) {
+                startTypewriter(currentWishMessage);
+            } else {
+                const msgEl = document.getElementById('displayMessage');
+                if (msgEl && document.getElementById('introCurtain').classList.contains('open')) {
+                    msgEl.textContent = currentWishMessage;
+                }
+            }
+        }
+
+        function addRecentName(name, sender) {
+            if (!name) return;
+            recentNames = recentNames.filter(item => item.name !== name);
+            recentNames.unshift({ name, sender: sender || '' });
+            recentNames = recentNames.slice(0, 8);
+            try { localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(recentNames)); } catch {}
+        }
+
+        function removeRecentName(name, e) {
+            e.stopPropagation();
+            recentNames = recentNames.filter(item => item.name !== name);
+            try { localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(recentNames)); } catch {}
+            renderRecentNames();
+        }
+
+        function renderRecentNames() {
+            const wrap = document.getElementById('recentNamesWrap');
+            const list = document.getElementById('recentNamesList');
+            if (!wrap || !list) return;
+            if (recentNames.length === 0) {
+                wrap.classList.add('hidden');
+                return;
+            }
+            wrap.classList.remove('hidden');
+            list.innerHTML = '';
+            recentNames.forEach(item => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-amber-400/20 border border-white/20 px-3 py-1 text-xs text-white transition';
+                chip.innerHTML = `<span>${item.name}</span><span class="text-white/50 hover:text-rose-300 ml-0.5 font-bold">&times;</span>`;
+                chip.onclick = () => {
+                    document.getElementById('quickRecipientInput').value = item.name;
+                    if (item.sender) document.getElementById('quickSenderInput').value = item.sender;
+                };
+                chip.querySelector('span:last-child').onclick = (e) => removeRecentName(item.name, e);
+                list.appendChild(chip);
+            });
+        }
+
+        function startTypewriter(text) {
+            const el = document.getElementById('displayMessage');
+            clearInterval(typeTimer);
+            el.textContent = '';
+            let i = 0;
+            typeTimer = setInterval(() => {
+                el.textContent += text.charAt(i);
+                i++;
+                if (i >= text.length) {
+                    clearInterval(typeTimer);
+                }
+            }, 34);
+        }
+
+        /* =========================================================
+           2. THEME SWITCHER
+        ========================================================= */
+        function setTheme(theme, btn) {
+            if (theme === 'royal') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            document.querySelectorAll('.theme-btn').forEach(b => {
+                b.classList.remove('bg-white/20', 'text-white');
+                b.classList.add('text-white/75');
+            });
+            if (btn) {
+                btn.classList.add('bg-white/20', 'text-white');
+                btn.classList.remove('text-white/75');
+            }
+        }
+
+        /* =========================================================
+           3. GRAND OPENING CURTAIN INTRO
+        ========================================================= */
+        function openCinematicPortal() {
+            const shockwave = document.getElementById('shockwave');
+            const curtain = document.getElementById('introCurtain');
+            shockwave.classList.add('boom');
+            playChimeSound();
+
+            setTimeout(() => {
+                curtain.classList.add('open');
+                triggerFireworksVolley(5);
+                launchConfettiShower(window.innerWidth / 2, window.innerHeight * 0.4, 150);
+                startTypewriter(currentWishMessage);
+                if (!isPlaying) startMusic();
+            }, 240);
+        }
+
+        /* =========================================================
+           4. CANVAS 1: STARS, SHOOTING STARS, BOKEH & SKY LANTERNS
+        ========================================================= */
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let stars = [], bokehs = [], shootingStars = [], lanterns = [];
+
+        function resizeCanvases() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            bgCanvas.width = fxCanvas.width = w;
+            bgCanvas.height = fxCanvas.height = h;
+            initBgElements();
+        }
+
+        function initBgElements() {
+            const w = bgCanvas.width, h = bgCanvas.height;
+            stars = Array.from({ length: Math.min(180, Math.floor((w * h) / 7500)) }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.8 + 0.3,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.028 + 0.01
+            }));
+
+            bokehs = Array.from({ length: 24 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 14 + 4,
+                vy: -(Math.random() * 0.35 + 0.12),
+                vx: (Math.random() - 0.5) * 0.25,
+                alpha: Math.random() * 0.22 + 0.06
+            }));
+
+            lanterns = Array.from({ length: 10 }, () => createLantern(true));
+        }
+
+        function createLantern(randomY = false) {
+            return {
+                x: Math.random() * bgCanvas.width,
+                y: randomY ? Math.random() * bgCanvas.height : bgCanvas.height + 60,
+                size: Math.random() * 12 + 12,
+                vy: -(Math.random() * 0.55 + 0.28),
+                swayPhase: Math.random() * Math.PI * 2,
+                alpha: Math.random() * 0.45 + 0.45
+            };
+        }
+
+        function spawnShootingStar() {
+            shootingStars.push({
+                x: Math.random() * bgCanvas.width * 0.85,
+                y: Math.random() * bgCanvas.height * 0.4,
+                len: Math.random() * 90 + 60,
+                vx: Math.random() * 10 + 8,
+                vy: Math.random() * 5 + 3,
+                alpha: 1
+            });
+        }
+
+        function renderBackground() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+            // Twinkling Stars
+            for (const s of stars) {
+                s.phase += s.speed;
+                const op = 0.25 + 0.75 * Math.abs(Math.sin(s.phase));
+                bgCtx.beginPath();
+                bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(255, 251, 235, ${op})`;
+                bgCtx.fill();
+            }
+
+            // Floating Golden Bokeh
+            for (const b of bokehs) {
+                b.y += b.vy;
+                b.x += b.vx;
+                if (b.y < -30) { b.y = bgCanvas.height + 30; b.x = Math.random() * bgCanvas.width; }
+                const grad = bgCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+                grad.addColorStop(0, `rgba(253, 224, 71, ${b.alpha})`);
+                grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                bgCtx.fillStyle = grad;
+                bgCtx.beginPath();
+                bgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+
+            // Rising Glowing Sky Lanterns (ফানুস)
+            for (let i = 0; i < lanterns.length; i++) {
+                const l = lanterns[i];
+                l.y += l.vy;
+                l.swayPhase += 0.015;
+                l.x += Math.sin(l.swayPhase) * 0.4;
+                if (l.y < -80) lanterns[i] = createLantern(false);
+
+                const g = bgCtx.createRadialGradient(l.x, l.y, 2, l.x, l.y, l.size * 2.2);
+                g.addColorStop(0, `rgba(254, 240, 138, ${l.alpha})`);
+                g.addColorStop(0.4, `rgba(245, 158, 11, ${l.alpha * 0.55})`);
+                g.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                bgCtx.fillStyle = g;
+                bgCtx.beginPath();
+                bgCtx.arc(l.x, l.y, l.size * 2.2, 0, Math.PI * 2);
+                bgCtx.fill();
+
+                // Lantern Body
+                bgCtx.fillStyle = `rgba(254, 243, 199, ${Math.min(1, l.alpha + 0.25)})`;
+                bgCtx.beginPath();
+                bgCtx.roundRect(l.x - l.size * 0.42, l.y - l.size * 0.55, l.size * 0.84, l.size * 1.1, 6);
+                bgCtx.fill();
+            }
+
+            // Shooting Stars
+            if (Math.random() < 0.014) spawnShootingStar();
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                st.x += st.vx;
+                st.y += st.vy;
+                st.alpha -= 0.016;
+                if (st.alpha <= 0) { shootingStars.splice(i, 1); continue; }
+                const grad = bgCtx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.5);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${st.alpha})`);
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                bgCtx.strokeStyle = grad;
+                bgCtx.lineWidth = 2;
+                bgCtx.beginPath();
+                bgCtx.moveTo(st.x, st.y);
+                bgCtx.lineTo(st.x - st.len, st.y - st.len * 0.5);
+                bgCtx.stroke();
+            }
+
+            requestAnimationFrame(renderBackground);
+        }
+
+        /* =========================================================
+           5. CANVAS 2: MULTI-STAGE FIREWORKS, CONFETTI & SPARKLE TRAIL
+        ========================================================= */
+        const fxCanvas = document.getElementById('fxCanvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        const fwColors = ['#fde047', '#38bdf8', '#f472b6', '#fb923c', '#a78bfa', '#34d399', '#ffffff'];
+        let rockets = [], sparks = [], confettis = [], trails = [];
+
+        function flashScreen() {
+            const el = document.getElementById('flashOverlay');
+            el.style.opacity = '1';
+            setTimeout(() => { el.style.opacity = '0'; }, 120);
+        }
+
+        function launchFirework(targetX, targetY) {
+            const x = targetX !== undefined ? targetX : Math.random() * fxCanvas.width * 0.8 + fxCanvas.width * 0.1;
+            const y = targetY !== undefined ? targetY : Math.random() * fxCanvas.height * 0.35 + fxCanvas.height * 0.12;
+            rockets.push({
+                x,
+                y: fxCanvas.height + 10,
+                ty: y,
+                vy: -(Math.random() * 4 + 11),
+                color: fwColors[Math.floor(Math.random() * fwColors.length)],
+                shape: ['willow', 'ring', 'heart', 'chrysanthemum'][Math.floor(Math.random() * 4)]
+            });
+        }
+
+        function explodeFirework(x, y, color, shape) {
+            playFireworkSound();
+            flashScreen();
+            const count = shape === 'heart' ? 75 : 85;
+            for (let i = 0; i < count; i++) {
+                let vx, vy;
+                const t = (Math.PI * 2 * i) / count;
+                if (shape === 'heart') {
+                    vx = 16 * Math.pow(Math.sin(t), 3) * 0.25;
+                    vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.25;
+                } else if (shape === 'ring') {
+                    const speed = 4.2 + Math.random() * 0.6;
+                    vx = Math.cos(t) * speed;
+                    vy = Math.sin(t) * speed;
+                } else {
+                    const speed = Math.random() * 5.2 + 1.5;
+                    vx = Math.cos(t) * speed;
+                    vy = Math.sin(t) * speed;
+                }
+                sparks.push({
+                    x, y, vx, vy,
+                    color: Math.random() < 0.2 ? '#ffffff' : color,
+                    alpha: 1,
+                    decay: shape === 'willow' ? 0.011 : 0.017,
+                    gravity: shape === 'willow' ? 0.095 : 0.055,
+                    r: Math.random() * 2.2 + 1.2
+                });
+            }
+        }
+
+        function triggerFireworksVolley(count = 4) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => launchFirework(), i * 280);
+            }
+        }
+
+        function launchConfettiShower(x, y, count = 90) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8 + 2.5;
+                confettis.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3.5,
+                    w: Math.random() * 8 + 5,
+                    h: Math.random() * 5 + 4,
+                    color: fwColors[Math.floor(Math.random() * fwColors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 14,
+                    alpha: 1
+                });
+            }
+        }
+
+        // Cursor / Touch Fairy-Dust Trail & Tap Fireworks
+        function addSparkleTrail(x, y) {
+            for (let i = 0; i < 2; i++) {
+                trails.push({
+                    x: x + (Math.random() - 0.5) * 10,
+                    y: y + (Math.random() - 0.5) * 10,
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: (Math.random() - 0.5) * 1.4 - 0.4,
+                    r: Math.random() * 2.4 + 0.8,
+                    color: Math.random() < 0.5 ? '#fde047' : '#bae6fd',
+                    alpha: 0.9
+                });
+            }
+        }
+
+        window.addEventListener('mousemove', e => addSparkleTrail(e.clientX, e.clientY));
+        window.addEventListener('touchmove', e => {
+            if (e.touches[0]) addSparkleTrail(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        window.addEventListener('click', e => {
+            if (e.target.closest('button, input, textarea, .balloon-3d, #miniGiftBox, .candle-item, #introCurtain, #customModal, #quoteModal')) return;
+            launchFirework(e.clientX, e.clientY);
+        });
+
+        function renderFx() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+            // Rockets
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.y += r.vy;
+                fxCtx.fillStyle = r.color;
+                fxCtx.beginPath();
+                fxCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+                fxCtx.fill();
+                if (r.y <= r.ty) {
+                    explodeFirework(r.x, r.y, r.color, r.shape);
+                    rockets.splice(i, 1);
+                }
+            }
+
+            // Sparks
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += s.gravity;
+                s.vx *= 0.985;
+                s.alpha -= s.decay;
+                if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+                fxCtx.globalAlpha = s.alpha;
+                fxCtx.fillStyle = s.color;
+                fxCtx.beginPath();
+                fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                fxCtx.fill();
+            }
+
+            // Confetti
+            for (let i = confettis.length - 1; i >= 0; i--) {
+                const c = confettis[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += 0.14;
+                c.rot += c.vRot;
+                c.alpha -= 0.008;
+                if (c.alpha <= 0) { confettis.splice(i, 1); continue; }
+                fxCtx.save();
+                fxCtx.globalAlpha = c.alpha;
+                fxCtx.translate(c.x, c.y);
+                fxCtx.rotate((c.rot * Math.PI) / 180);
+                fxCtx.fillStyle = c.color;
+                fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                fxCtx.restore();
+            }
+
+            // Sparkle Trails
+            for (let i = trails.length - 1; i >= 0; i--) {
+                const t = trails[i];
+                t.x += t.vx;
+                t.y += t.vy;
+                t.alpha -= 0.025;
+                if (t.alpha <= 0) { trails.splice(i, 1); continue; }
+                fxCtx.globalAlpha = t.alpha;
+                fxCtx.fillStyle = t.color;
+                fxCtx.beginPath();
+                fxCtx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+                fxCtx.fill();
+            }
+
+            fxCtx.globalAlpha = 1;
+            requestAnimationFrame(renderFx);
+        }
+
+        /* =========================================================
+           6. 3D PARALLAX TILT CARD
+        ========================================================= */
+        const tiltCard = document.getElementById('tiltCard');
+        const sheen = document.getElementById('cardSheen');
+        tiltCard.addEventListener('mousemove', e => {
+            const rect = tiltCard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rx = ((y / rect.height) - 0.5) * -10;
+            const ry = ((x / rect.width) - 0.5) * 10;
+            tiltCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+            sheen.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+            sheen.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+        });
+        tiltCard.addEventListener('mouseleave', () => {
+            tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+
+        /* =========================================================
+           7. POPPABLE 3D GLOSSY BALLOONS WITH MINI-WISHES
+        ========================================================= */
+        const balloonColors = [
+            'linear-gradient(135deg, #38bdf8, #0369a1)',
+            'linear-gradient(135deg, #fde047, #b45309)',
+            'linear-gradient(135deg, #f472b6, #9d174d)',
+            'linear-gradient(135deg, #a78bfa, #5b21b6)',
+            'linear-gradient(135deg, #34d399, #047857)'
+        ];
+        const miniWishes = ['শুভ জন্মদিন! 🎉', 'হাসিখুশি থেকো! ✨', 'অনেক ভালোবাসা 💖', 'স্বপ্ন পূরণ হোক! 🌟', 'দীর্ঘজীবী হও! 🎂'];
+
+        function spawnBalloon() {
+            const layer = document.getElementById('balloonsLayer');
+            if (layer.children.length > 10) return;
+            const b = document.createElement('div');
+            b.className = 'balloon-3d';
+            b.style.left = `${Math.random() * 88 + 4}%`;
+            b.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            b.style.setProperty('--dur', `${Math.random() * 6 + 11}s`);
+            b.addEventListener('click', (e) => {
+                playPopSound();
+                const rect = b.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                launchConfettiShower(cx, cy, 26);
+
+                const wishEl = document.createElement('div');
+                wishEl.className = 'floating-mini-wish text-sm sm:text-base';
+                wishEl.textContent = miniWishes[Math.floor(Math.random() * miniWishes.length)];
+                wishEl.style.left = `${cx}px`;
+                wishEl.style.top = `${cy}px`;
+                document.body.appendChild(wishEl);
+                setTimeout(() => wishEl.remove(), 1500);
+                b.remove();
+            });
+            layer.appendChild(b);
+            setTimeout(() => b.remove(), 18000);
+        }
+
+        /* =========================================================
+           8. INTERACTIVE CANDLE CAKE, GIFT BOX & MODALS
+        ========================================================= */
+        function blowCandle(el) {
+            if (!el.classList.contains('blown')) {
+                el.classList.add('blown');
+                playPopSound();
+                checkAllBlown();
+            }
+        }
+
+        function blowAllCandles() {
+            document.querySelectorAll('.candle-item').forEach((c, idx) => {
+                setTimeout(() => c.classList.add('blown'), idx * 140);
+            });
+            setTimeout(checkAllBlown, 450);
+        }
+
+        function checkAllBlown() {
+            const all = [...document.querySelectorAll('.candle-item')];
+            if (all.every(c => c.classList.contains('blown'))) {
+                document.getElementById('wishBanner').classList.remove('hidden');
+                triggerFireworksVolley(4);
+                launchConfettiShower(window.innerWidth / 2, window.innerHeight * 0.55, 110);
+                playChimeSound();
+            }
+        }
+
+        function relightCandles() {
+            document.querySelectorAll('.candle-item').forEach(c => c.classList.remove('blown'));
+            document.getElementById('wishBanner').classList.add('hidden');
+        }
+
+        const surpriseQuotes = [
+            'তোমার প্রতিটি দিন যেন বসন্তের মতো সুন্দর, সূর্যের মতো উজ্জ্বল আর চাঁদের মতো স্নিগ্ধ হয়। শুভ জন্মদিন! 🎂✨',
+            'পৃথিবীর সমস্ত আনন্দ, ভালোবাসা আর সাফল্য যেন তোমার পদচুম্বন করে। সারাজীবন এভাবেই হাসিখুশি থেকো! 💖',
+            'নতুন বছরের প্রতিটি মুহূর্ত যেন তোমার জন্য অগণিত সুখবর ও মধুর স্মৃতি বয়ে আনে। শুভ জন্মদিন, প্রিয়! 🌟'
+        ];
+
+        function openSurpriseGift() {
+            const box = document.getElementById('miniGiftBox');
+            box.classList.add('opened');
+            playChimeSound();
+            launchConfettiShower(window.innerWidth / 2, window.innerHeight * 0.7, 90);
+            const rawQuote = templates.giftQuotes[Math.floor(Math.random() * templates.giftQuotes.length)];
+            document.getElementById('surpriseQuoteText').textContent = formatTemplate(rawQuote);
+            const m = document.getElementById('quoteModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeQuoteModal() {
+            const m = document.getElementById('quoteModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.getElementById('miniGiftBox').classList.remove('opened');
+        }
+
+        function openNameModal() {
+            document.getElementById('quickRecipientInput').value = currentPerson.name;
+            document.getElementById('quickSenderInput').value = currentPerson.sender;
+            renderRecentNames();
+            const m = document.getElementById('nameModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeNameModal() {
+            const m = document.getElementById('nameModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function applyQuickName(e) {
+            e.preventDefault();
+            const rec = document.getElementById('quickRecipientInput').value.trim();
+            const snd = document.getElementById('quickSenderInput').value.trim();
+            if (!rec) return;
+            currentPerson.name = rec;
+            if (snd) currentPerson.sender = snd;
+            addRecentName(currentPerson.name, currentPerson.sender);
+            savePersonState();
+            applyAllTexts(true);
+            closeNameModal();
+            triggerFireworksVolley(3);
+            launchConfettiShower(window.innerWidth / 2, window.innerHeight * 0.35, 90);
+            showToast(`${currentPerson.name}-এর জন্য উইশ তৈরি হয়েছে! ✨`);
+        }
+
+        function copyShareableLink() {
+            const rec = document.getElementById('quickRecipientInput').value.trim() || currentPerson.name;
+            const snd = document.getElementById('quickSenderInput').value.trim() || currentPerson.sender;
+            const baseUrl = window.location.href.split('?')[0];
+            const url = new URL(baseUrl);
+            url.searchParams.set('name', rec);
+            if (snd) url.searchParams.set('from', snd);
+
+            const ta = document.createElement('textarea');
+            ta.value = url.toString();
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('লিঙ্ক কপি হয়েছে! এখন পাঠিয়ে দিন 🔗');
+        }
+
+        function openCustomizeModal() {
+            document.getElementById('inputHeroHeading').value = templates.heroHeading;
+            document.getElementById('inputRecipient').value = currentPerson.name;
+            document.getElementById('inputMessage').value = templates.wishMessage;
+            document.getElementById('inputSender').value = currentPerson.sender;
+            const m = document.getElementById('customModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeCustomizeModal() {
+            const m = document.getElementById('customModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function saveCustomization(e) {
+            e.preventDefault();
+            const heading = document.getElementById('inputHeroHeading').value.trim();
+            const rec = document.getElementById('inputRecipient').value.trim();
+            const msg = document.getElementById('inputMessage').value.trim();
+            const snd = document.getElementById('inputSender').value.trim();
+            if (heading) templates.heroHeading = heading;
+            if (msg) templates.wishMessage = msg;
+            if (rec) currentPerson.name = rec;
+            if (snd) currentPerson.sender = snd;
+            addRecentName(currentPerson.name, currentPerson.sender);
+            saveTemplateState();
+            savePersonState();
+            applyAllTexts(true);
+            closeCustomizeModal();
+            showToast('সব লেখা সুন্দরভাবে সেভ হয়েছে! ✨');
+        }
+
+        function resetTemplatesToDefault() {
+            templates = { ...DEFAULT_TEMPLATES };
+            saveTemplateState();
+            document.getElementById('inputHeroHeading').value = templates.heroHeading;
+            document.getElementById('inputMessage').value = templates.wishMessage;
+            applyAllTexts(true);
+            showToast('সব লেখা আগের মতো করা হয়েছে!');
+        }
+
+        function closeQuoteModal() {
+            const m = document.getElementById('quoteModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.getElementById('miniGiftBox').classList.remove('opened');
+        }
+
+        function openCustomizeModal() {
+            document.getElementById('inputRecipient').value = document.getElementById('displayRecipient').textContent;
+            document.getElementById('inputMessage').value = currentWishMessage;
+            document.getElementById('inputSender').value = document.getElementById('displaySender').textContent;
+            const m = document.getElementById('customModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeCustomizeModal() {
+            const m = document.getElementById('customModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function saveCustomization(e) {
+            e.preventDefault();
+            const rec = document.getElementById('inputRecipient').value.trim();
+            const msg = document.getElementById('inputMessage').value.trim();
+            const snd = document.getElementById('inputSender').value.trim();
+            if (rec) document.getElementById('displayRecipient').textContent = rec;
+            if (msg) {
+                currentWishMessage = msg;
+                startTypewriter(currentWishMessage);
+            }
+            if (snd) document.getElementById('displaySender').textContent = snd;
+            closeCustomizeModal();
+            showToast('কার্ড সুন্দরভাবে সাজানো হয়েছে! ✨');
+        }
+
+        function copyWishText() {
+            const text = `শুভ জন্মদিন!\n${document.getElementById('displayRecipient').textContent}\n\n${currentWishMessage}\n\n${document.getElementById('displaySender').textContent}`;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('শুভেচ্ছা বার্তা কপি করা হয়েছে! 📋');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 2400);
+        }
+
+        /* =========================================================
+           9. SIMPLE BUILT-IN POLYPHONIC WEB AUDIO MUSIC BOX
+        ========================================================= */
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimer = null;
+
+        const birthdayNotes = [
+            [261.63, 250], [261.63, 250], [293.66, 500], [261.63, 500], [349.23, 500], [329.63, 850],
+            [261.63, 250], [261.63, 250], [293.66, 500], [261.63, 500], [392.00, 500], [349.23, 850],
+            [261.63, 250], [261.63, 250], [523.25, 500], [440.00, 500], [349.23, 500], [329.63, 500], [293.66, 750],
+            [466.16, 250], [466.16, 250], [440.00, 500], [349.23, 500], [392.00, 500], [349.23, 950]
+        ];
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playMusicBoxNote(freq, dur) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            [1, 2].forEach((mult, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = i === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq * mult, now);
+                const peak = i === 0 ? 0.14 : 0.04;
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(peak, now + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + dur / 1000 + 0.35);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + dur / 1000 + 0.4);
+            });
+        }
+
+        function playPopSound() {
+            try {
+                ensureAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(340, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(55, audioCtx.currentTime + 0.09);
+                gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.11);
+            } catch {}
+        }
+
+        function playChimeSound() {
+            try {
+                ensureAudio();
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+                    setTimeout(() => playMusicBoxNote(f, 450), idx * 95);
+                });
+            } catch {}
+        }
+
+        function playFireworkSound() {
+            try {
+                if (!audioCtx || audioCtx.state !== 'running') return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(42, audioCtx.currentTime + 0.18);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.22);
+            } catch {}
+        }
+
+        function startMusic() {
+            ensureAudio();
+            isPlaying = true;
+            document.getElementById('musicIcon').className = 'fa-solid fa-volume-high text-amber-300';
+            document.getElementById('musicText').textContent = 'চলছে';
+            let idx = 0;
+            const loop = () => {
+                if (!isPlaying) return;
+                const [f, d] = birthdayNotes[idx];
+                playMusicBoxNote(f, d);
+                idx = (idx + 1) % birthdayNotes.length;
+                melodyTimer = setTimeout(loop, idx === 0 ? d + 700 : d + 40);
+            };
+            loop();
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            clearTimeout(melodyTimer);
+            document.getElementById('musicIcon').className = 'fa-solid fa-volume-xmark text-amber-300';
+            document.getElementById('musicText').textContent = 'মিউজিক';
+        }
+
+        function toggleMusic() {
+            isPlaying ? stopMusic() : startMusic();
+        }
+
+        /* =========================================================
+           10. INIT
+        ========================================================= */
+        window.addEventListener('resize', resizeCanvases);
+        window.onload = function () {
+            loadState();
+            applyAllTexts(false);
+            resizeCanvases();
+            renderBackground();
+            renderFx();
+
+            for (let i = 0; i < 4; i++) setTimeout(spawnBalloon, i * 1000);
+            setInterval(spawnBalloon, 2700);
+            setInterval(() => {
+                if (Math.random() < 0.65 && document.getElementById('introCurtain').classList.contains('open')) {
+                    launchFirework();
+                }
+            }, 3400);
+        };
+    </script>
+</body>
+</html>
